@@ -48,6 +48,7 @@ not public yet, and the app is built so that they never reach us or anyone else.
   <li><strong>To report crashes</strong>, through Sentry — see «Crash reports».</li>
   <li><strong>To check for updates and protect the app</strong>, through our server and Google Play — see
     «Updates and app protection».</li>
+  <li><strong>To keep your export credits</strong>, through our server — see «Export credits».</li>
 </ul>
 <p>Outside these cases the app works without a connection.</p>
 
@@ -95,10 +96,25 @@ screen.</p>
 installed from Google Play, on a genuine device, and sends the app a signed verdict that our server reads
 to recognise copies of the app. Google may use information about the device and the app to produce it, as
 described in its <a href="https://policies.google.com/privacy">privacy policy</a>.</p>
-<p>Our server does not create accounts, does not store any identifier of you or of your phone, and
-receives nothing about your projects. Like any server on the internet it sees the IP address of the
+<p>Our server does not create accounts and receives nothing about your projects; the only identifier
+it keeps is the random one of the credits (see «Export credits»). Like any server on the internet it sees the IP address of the
 request; its technical logs (version, verdict, time) are kept for a few days, only to make sure the
 service works.</p>
+
+<h2>Export credits</h2>
+<p>Exporting the screenshots uses <strong>credits</strong>: one credit exports one language. The app
+starts with a few free credits, and you earn more by choosing to watch a video ad.</p>
+<p>To keep the balance, the app creates a <strong>random identifier</strong> on your phone, made only for
+this purpose and not linked to your name, your e-mail, your Google account or the advertising ID. The app
+sends it to our server (Cloudflare Workers) when it reads the balance and when you export, and passes it
+to Google AdMob with the video request: when you finish a video, Google tells our server, with a signed
+message, which identifier earned the credit. Our server keeps the identifier, the credits earned and spent
+(with their time) and, for 48 hours, the videos credited, used to limit them to a few per hour and per
+day. The first credits and the credits from videos are given only to copies of the app verified by Google
+Play (see «Updates and app protection»).</p>
+<p>The identifier is saved in the app's own data, which Android may include in its automatic backup, so
+that your credits come back on a new phone. If you uninstall the app without a backup, the credits are
+lost.</p>
 
 <h2>Permissions</h2>
 <ul>
@@ -117,8 +133,9 @@ everything it stored on the phone; the backups and exports you saved elsewhere s
   <li><strong>Crash reports</strong> are deleted automatically within 90 days. To have them deleted
     sooner, write to <a href="mailto:mimaapp@outlook.com">mimaapp@outlook.com</a> with the subject
     «Delete my data».</li>
-  <li><strong>Our server</strong> keeps nothing linked to you: its logs are deleted on their own after a
-    few days.</li>
+  <li><strong>Our server</strong> keeps only the random identifier of the credits and its balance; its logs
+    are deleted on their own after a few days. To have the credits record deleted, write to
+    <a href="mailto:mimaapp@outlook.com">mimaapp@outlook.com</a> (the credits will be lost).</li>
   <li><strong>Advertising data</strong> is handled by Google and Unity: you can reset or delete your advertising
     ID from Android's settings (Privacy → Ads); their own controls are described in the
     <a href="https://policies.google.com/privacy">Google privacy policy</a> and the
@@ -165,6 +182,8 @@ ancora pubblica, e l'app è fatta in modo che non arrivino mai a noi né ad altr
   <li><strong>Per segnalare i crash</strong>, con Sentry: vedi «Segnalazioni dei crash».</li>
   <li><strong>Per controllare gli aggiornamenti e proteggere l'app</strong>, con il nostro server e
     Google Play: vedi «Aggiornamenti e protezione dell'app».</li>
+  <li><strong>Per tenere i tuoi crediti di esportazione</strong>, con il nostro server: vedi «Crediti di
+    esportazione».</li>
 </ul>
 <p>Fuori da questi casi l'app funziona senza connessione.</p>
 
@@ -213,10 +232,24 @@ originale, installata da Google Play, su un dispositivo autentico, e manda all'a
 il nostro server legge per riconoscere le copie dell'app. Per produrlo Google può usare informazioni sul
 dispositivo e sull'app, come descritto nelle sue
 <a href="https://policies.google.com/privacy?hl=it">norme sulla privacy</a>.</p>
-<p>Il nostro server non crea account, non conserva nessun identificativo tuo o del tuo telefono e non
-riceve niente dei tuoi progetti. Come ogni server in rete vede l'indirizzo IP della richiesta; i suoi
+<p>Il nostro server non crea account e non riceve niente dei tuoi progetti; l'unico identificativo che
+conserva è quello casuale dei crediti (vedi «Crediti di esportazione»). Come ogni server in rete vede l'indirizzo IP della richiesta; i suoi
 registri tecnici (versione, giudizio, ora) si tengono per pochi giorni, solo per controllare che il
 servizio funzioni.</p>
+
+<h2>Crediti di esportazione</h2>
+<p>Per esportare gli screenshot servono i <strong>crediti</strong>: un credito esporta una lingua. L'app
+parte con qualche credito gratuito, e altri si guadagnano scegliendo di guardare un video pubblicitario.</p>
+<p>Per tenere il saldo, l'app crea sul telefono un <strong>identificativo casuale</strong>, fatto solo per
+questo e non legato al tuo nome, alla tua e-mail, al tuo account Google né all'identificativo
+pubblicitario. L'app lo manda al nostro server (Cloudflare Workers) quando legge il saldo e quando esporti,
+e lo passa a Google AdMob con la richiesta del video: quando finisci un video, Google comunica al nostro
+server, con un messaggio firmato, quale identificativo ha guadagnato il credito. Il nostro server conserva
+l'identificativo, i crediti guadagnati e spesi (con l'ora) e, per 48 ore, i video accreditati, per
+limitarli a pochi all'ora e al giorno. I primi crediti e quelli dei video vanno solo alle copie dell'app
+verificate da Google Play (vedi «Aggiornamenti e protezione dell'app»).</p>
+<p>L'identificativo sta nei dati dell'app, che Android può includere nel suo backup automatico: così su un
+telefono nuovo i crediti tornano. Se disinstalli l'app senza backup, i crediti si perdono.</p>
 
 <h2>Permessi</h2>
 <ul>
@@ -236,8 +269,9 @@ messi.</p>
   <li><strong>Segnalazioni dei crash</strong>: si cancellano da sole entro 90 giorni. Per farle cancellare
     prima, scrivi a <a href="mailto:mimaapp@outlook.com">mimaapp@outlook.com</a> con oggetto
     «Cancella i miei dati».</li>
-  <li><strong>Il nostro server</strong> non conserva niente di collegato a te: i suoi registri si
-    cancellano da soli dopo pochi giorni.</li>
+  <li><strong>Il nostro server</strong> conserva solo l'identificativo casuale dei crediti e il suo saldo; i
+    suoi registri si cancellano da soli dopo pochi giorni. Per far cancellare il registro dei crediti,
+    scrivi a <a href="mailto:mimaapp@outlook.com">mimaapp@outlook.com</a> (i crediti andranno persi).</li>
   <li><strong>Dati pubblicitari</strong>: li gestiscono Google e Unity. Puoi reimpostare o eliminare
     l'identificativo pubblicitario dalle impostazioni di Android (Privacy → Annunci); gli altri controlli
     sono descritti nelle <a href="https://policies.google.com/privacy?hl=it">norme sulla privacy di Google</a>
